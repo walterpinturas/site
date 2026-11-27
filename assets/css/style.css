@@ -4,9 +4,9 @@
   --amarelo-badge: #ffd147;
   --azul-marinho: #1a4284;
   --azul-marinho-escuro: #112d5b;
-  --azul-link: #c79d3d;
-  --verde-whatsapp: #22c55e;
-  --verde-whatsapp-hover: #16a34a;
+  --azul-link: #1a4284;
+  --verde-whatsapp: #15803d;
+  --verde-whatsapp-hover: #166534;
   --texto-escuro: #1e293b;
   --texto-suave: #475569;
   --branco: #ffffff;
@@ -36,7 +36,7 @@ body {
 }
 
 a {
-  color: var(--ouro);
+  color: var(--azul-link);
 }
 
 /* Skip links */
