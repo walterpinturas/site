@@ -1390,3 +1390,45 @@ li {
   padding-left: 8px;
   border-left: 1px solid rgba(199, 157, 61, 0.35);
 }
+.blog-author-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.blog-author-photo {
+  flex: 0 0 150px;
+  width: 150px;
+  max-width: 150px;
+  margin: 0;
+}
+
+.blog-author-photo img {
+  width: 150px;
+  height: 150px;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.blog-author-photo figcaption {
+  text-align: center;
+}
+
+.blog-author-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.blog-author-copy p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .blog-author-layout {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+}
