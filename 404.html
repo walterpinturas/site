@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Página não encontrada | Walter Pinturas</title>
+  <meta name="description" content="Não encontramos esta página. Volte ao início ou conheça os serviços da Walter Pinturas em Santos." />
+  <link rel="icon" type="image/jpeg" href="/assets/img/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    :root {
+      --404-azul-profundo: #0f2544;
+      --404-azul-medio: #1d4ed8;
+      --404-ouro: #f59e0b;
+      --404-ouro-claro: #fde68a;
+      --404-coral: #f97316;
+      --404-turquesa: #06b6d4;
+      --404-verde: #10b981;
+      --404-papel: #fffdf8;
+    }
+
+    .not-found-section {
+      position: relative;
+      min-height: 75vh;
+      display: grid;
+      place-items: center;
+      padding: 4rem 1.25rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(6, 182, 212, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(249, 115, 22, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 18% 82%, rgba(29, 78, 216, 0.14) 0%, transparent 38%),
+        linear-gradient(135deg, #fffdf8 0%, #f3f7ff 52%, #fff8eb 100%);
+    }
+
+    /* Manchas decorativas de tinta */
+    .paint-blob {
+      position: absolute;
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      pointer-events: none;
+      opacity: 0.55;
+      filter: blur(2px);
+      animation: floatBlob 9s ease-in-out infinite alternate;
+    }
+
+    .paint-blob--1 {
+      width: 220px;
+      height: 220px;
+      top: -50px;
+      left: -60px;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+    }
+
+    .paint-blob--2 {
+      width: 260px;
+      height: 260px;
+      bottom: -80px;
+      right: -70px;
+      background: linear-gradient(135deg, #bae6fd, #06b6d4);
+      animation-delay: 2s;
+    }
+
+    .paint-blob--3 {
+      width: 140px;
+      height: 140px;
+      top: 18%;
+      right: 8%;
+      background: linear-gradient(135deg, #fed7aa, #f97316);
+      animation-delay: 4s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      100% { transform: translateY(-16px) rotate(8deg) scale(1.05); }
+    }
+
+    .not-found-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 37, 68, 0.08);
+      border-radius: 24px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+      box-shadow:
+        0 20px 45px -15px rgba(15, 37, 68, 0.14),
+        0 4px 12px rgba(245, 158, 11, 0.08);
+    }
+
+    /* Faixa superior de amostras de cor */
+    .color-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+
+    .swatch-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--404-azul-profundo);
+      margin-left: 0.25rem;
+    }
+
+    /* Rolo de pintura + 404 */
+    .roller-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .paint-roller-svg {
+      width: 92px;
+      height: auto;
+      margin-bottom: 0.25rem;
+      filter: drop-shadow(0 8px 14px rgba(15, 37, 68, 0.15));
+    }
+
+    .not-found-code {
+      margin: 0;
+      font-size: clamp(4.5rem, 15vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, #0f2544 0%, #1d4ed8 35%, #f59e0b 70%, #f97316 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    /* Pincelada decorativa abaixo do 404 */
+    .brush-stroke {
+      width: min(280px, 70%);
+      height: 12px;
+      margin: 0.75rem auto 1.5rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, #10b981, #f59e0b, #f97316);
+      opacity: 0.9;
+    }
+
+    .not-found-card h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-weight: 800;
+      color: var(--404-azul-profundo);
+      line-height: 1.2;
+    }
+
+    .not-found-card p.lead {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    .not-found-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .btn-primary-404 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: var(--raio, 12px);
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 20px -8px rgba(249, 115, 22, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-404:hover,
+    .btn-primary-404:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -8px rgba(249, 115, 22, 0.65);
+    }
+
+    .btn-secondary-404 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.4rem;
+      border: 2px solid var(--404-azul-profundo);
+      border-radius: var(--raio, 12px);
+      background: #ffffff;
+      color: var(--404-azul-profundo);
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary-404:hover,
+    .btn-secondary-404:focus-visible {
+      background: var(--404-azul-profundo);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Atalhos rápidos de serviços */
+    .quick-services {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .quick-services-title {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 0.85rem;
+    }
+
+    .quick-links-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .quick-links-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--404-azul-profundo);
+      background: #f1f5f9;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-links-list a:hover,
+    .quick-links-list a:focus-visible {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand-title">
+        <img src="/assets/img/logo.jpg" alt="" width="44" height="44" />
+        <span>Walter Pinturas</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="not-found-section" aria-labelledby="erro-404-titulo">
+      <div class="paint-blob paint-blob--1" aria-hidden="true"></div>
+      <div class="paint-blob paint-blob--2" aria-hidden="true"></div>
+      <div class="paint-blob paint-blob--3" aria-hidden="true"></div>
+
+      <div class="not-found-card">
+        <div class="color-swatches" aria-hidden="true">
+          <span class="swatch-dot" style="background: #0f2544;"></span>
+          <span class="swatch-dot" style="background: #06b6d4;"></span>
+          <span class="swatch-dot" style="background: #10b981;"></span>
+          <span class="swatch-dot" style="background: #f59e0b;"></span>
+          <span class="swatch-dot" style="background: #f97316;"></span>
+          <span class="swatch-label">Catálogo de Cores • Erro 404</span>
+        </div>
+
+        <div class="roller-wrapper">
+          <svg class="paint-roller-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="18" y="10" width="72" height="26" rx="8" fill="#f59e0b" />
+            <rect x="18" y="23" width="72" height="13" rx="6" fill="#d97706" />
+            <path d="M90 23H100C104.418 23 108 26.5817 108 31V41C108 45.4183 104.418 49 100 49H62C58.6863 49 56 51.6863 56 55V60" stroke="#0f2544" stroke-width="5" stroke-linecap="round" />
+            <rect x="49" y="58" width="14" height="24" rx="7" fill="#06b6d4" />
+          </svg>
+          <p class="not-found-code" aria-hidden="true">404</p>
+        </div>
+
+        <div class="brush-stroke" aria-hidden="true"></div>
+
+        <h1 id="erro-404-titulo">Ops! Essa parede ainda está sem tinta</h1>
+        <p class="lead">
+          Não encontramos a página que você procurou — o link pode ter mudado de cor ou endereço.
+          Mas seu projeto continua em boas mãos: volte para o início ou fale com a nossa equipe em Santos e região.
+        </p>
+
+        <div class="not-found-actions">
+          <a class="btn-primary-404" href="/index.html">Voltar para o início</a>
+          <a class="btn-secondary-404" href="https://api.whatsapp.com/send?phone=5513997191208&amp;text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20t%C3%A9cnica%20e%20or%C3%A7amento%20para%20pintura%20residencial.">Solicite Orçamento</a>
+        </div>
+
+        <nav class="quick-services" aria-label="Atalhos rápidos">
+          <span class="quick-services-title">Ou explore nossos serviços</span>
+          <ul class="quick-links-list">
+            <li><a href="/pintor-residencial-em-santos.html">Pintura Residencial</a></li>
+            <li><a href="/pintura-marmorizada-com-folhas-de-ouro-santos.html">Marmorização com Folhas de Ouro</a></li>
+            <li><a href="/pintura-organica.html">Pintura Orgânica</a></li>
+            <li><a href="/efeito-cimento-queimado-santos.html">Cimento Queimado</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-copy">© Walter Pinturas. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

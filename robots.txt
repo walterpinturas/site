@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://walterpinturas.pages.dev/sitemap.xml
