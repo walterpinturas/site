@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pintor residencial especializado em marmorização de paredes com mais de 30 anos de experiência.">
+    <title>Walter Pinturas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+   <style>
+        :root {
+            /* Paleta Confiança e Profissionalismo */
+            --primary-dark: #1B4F72;  /* Azul Marinho: Confiança */
+            --accent-orange: #F39C12; /* Laranja Ouro: Destaque/Ação */
+            --whatsapp-green: #25d366;
+            --white: #ffffff;
+            --light-gray: #EAEDED;    /* Cinza Frio: Modernidade e Limpeza */
+            --text-dark: #2C3E50;     /* Cinza Escuro Azulado: Leitura agradável */
+            --text-gray: #6c757d;
+            --shadow: 0 4px 15px rgba(27, 79, 114, 0.15); /* Sombra com tom azulado */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+
+        body { line-height: 1.6; color: var(--text-dark); background-color: var(--white); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-family: 'Montserrat'; font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); text-decoration: none; }
+        .logo span { color: var(--accent-orange); }
+        
+        .header-btn {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            /* Ajustado para o RGB do Azul Marinho (#1B4F72 = 27, 79, 114) */
+            background: linear-gradient(rgba(27, 79, 114, 0.9), rgba(27, 79, 114, 0.85)), 
+                        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 { font-family: 'Montserrat'; font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.5rem; text-transform: uppercase; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem; }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            background: var(--whatsapp-green);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .btn-whatsapp:hover { transform: translateY(-3px); background: #20bd5a; }
+
+        /* --- Seção Texto Completo --- */
+        .about-text { padding: 80px 0; background-color: var(--white); }
+        .text-content { max-width: 900px; margin: 0 auto; }
+        .text-content p { margin-bottom: 20px; font-size: 1.1rem; color: var(--text-dark); }
+
+        /* --- Serviços --- */
+        .service { padding: 70px 0; background-color: var(--light-gray); text-align: center; }
+        .section-title { font-family: 'Montserrat'; font-size: 2.2rem; margin-bottom: 40px; color: var(--primary-dark); }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: var(--white); padding: 40px 30px; border-radius: 15px; box-shadow: var(--shadow); text-align: left; border-bottom: 5px solid var(--accent-orange); }
+        .card h3 { font-family: 'Montserrat'; color: var(--primary-dark); margin-bottom: 15px; font-size: 1.2rem; }
+
+        /* --- Benefícios --- */
+        .benefits { background: var(--primary-dark); color: white; padding: 70px 0;  text-align: center; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 30px; }
+        .benefit-item { text-align: center; }
+        .benefit-item i { color: var(--accent-orange); font-size: 2.5rem; margin-bottom: 1rem; }
+
+        /* --- Depoimentos --- */
+        .testimonials { padding: 80px 0; background-color: var(--white);  text-align: center; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .testimonial-card { 
+            background: var(--white); 
+            padding: 2.5rem; 
+            border-radius: 10px; 
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-bottom: 5px solid var(--accent-orange);
+            position: relative;
+        }
+        .quote-icon { color: var(--accent-orange); font-size: 2rem; opacity: 0.2; margin-bottom: 15px; }
+        .testimonial-text { font-style: italic; color: #555; margin-bottom: 1.5rem; }
+        .client-profile { display: flex; align-items: center; gap: 15px; }
+        .client-img { 
+            width: 60px; height: 60px; 
+            border-radius: 50%; object-fit: cover; 
+            border: 2px solid var(--accent-orange);
+        }
+        .client-details strong { font-family: 'Montserrat'; font-size: 0.9rem; color: var(--primary-dark); display: block; }
+        .client-details span { font-size: 0.75rem; color: var(--accent-orange); font-weight: 700; text-transform: uppercase; }
+
+  /* --- Mapa --- */
+        .map-section { padding: 70px 0; text-align: center; }
+        .map-container { margin-top: 2rem; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .map-container iframe { width: 100%; height: 450px; border: 0; }
+      
+        /* --- Rodapé --- */
+        /* Ajustado para um tom de azul muito profundo (#152028) em vez de preto puro */
+        .footer { background: #152028; color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-family: 'Montserrat'; color: var(--accent-orange); margin-bottom: 20px; }
+        .footer-nav { list-style: none; }
+        .footer-nav li { margin-bottom: 10px; }
+        .footer-nav a { color: #ccc; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-nav a:hover { color: var(--accent-orange); }
+        
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: #666; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Walter Pinturas</h1>
+            <p> <strong>Serviços de Pintura Residencial, Predial e Marmorização de ambientes. <br> Profissional com mais de 30 anos de experiência.</strong></p>
+            <a href="https://api.whatsapp.com/send?phone=5513997191208&text=Olá, vim pelo site e gostaria de um orçamento." class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> CHAMAR NO WHATSAPP
+            </a>
+        </div>
+    </section>
+
+   <section class="about-text">
+    <div class="container">
+        <div class="text-content">
+            <h2 class="section-title" style="text-align: center;">Tradição e Maestria em Pintura Profissional</h2>
+            
+            <p>Com uma trajetória sólida de <strong>mais de 30 anos no mercado de Santos e Baixada Santista</strong>, a <strong>Walter Pinturas</strong> consolidou-se como referência em acabamentos de alto padrão. Unimos décadas de prática à atualização constante em <strong>técnicas decorativas modernas</strong>, como a marmorização e o cimento queimado.</p>
+
+            <p>Nossa atuação vai além da estética: oferecemos uma <strong>consultoria técnica completa</strong>, auxiliando na escolha das melhores cores e materiais para garantir <strong>durabilidade máxima</strong> e proteção contra as intempéries típicas da nossa região litorânea.</p>
+            
+            <p>Seja em projetos <strong>residenciais ou prediais</strong>, cada obra é executada sob os pilares da <strong>limpeza, segurança e cumprimento rigoroso de prazos</strong>. Entregamos muito mais do que paredes pintadas; entregamos renovação de ambientes com a confiança que apenas <strong>três décadas de expertise</strong> podem oferecer.</p>
+            
+            <p>Seja para uma revitalização sutil ou uma reforma estrutural completa, garantimos um <strong>atendimento personalizado</strong> com foco total na satisfação e na transparência do início ao fim do projeto.</p>
+        </div>
+    </div>
+</section>
+
+
+    <section class="service">
+    <div class="container">
+        <h2 class="section-title" style="text-align: center;">Serviços Especializados</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3 style="text-align: center;"><i class="fas fa-paint-roller" style="color:var(--accent-orange)"></i> Pintura Residencial </h3>
+                <p>Com mais de <strong>30 anos de experiência</strong>, Walter oferece uma consultoria completa para transformar seu lar. Utilizamos <strong>técnicas avançadas</strong> e materiais de primeira linha para garantir um acabamento impecável em cada detalhe.</p>
+                <p>Focamos na <strong>limpeza, organização e cumprimento rigoroso de prazos</strong>, proporcionando uma renovação sem estresse e com resultados que valorizam o seu imóvel.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="text-align: center;"><i class="fas fa-building" style="color:var(--accent-orange)"></i> Pintura Predial</h3>
+                <p>Especialista em <strong>manutenção e revitalização de fachadas</strong> em Santos e região. Entendemos os desafios da maresia e aplicamos <strong>soluções para mofo e infiltrações</strong> que garantem proteção prolongada.</p>
+                <p>Oferecemos um serviço profissional com <strong>foco em segurança e durabilidade</strong>, utilizando tintas especiais que protegem a estrutura contra a ação do sol e da chuva.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="text-align: center;"><i class="fas fa-palette" style="color:var(--accent-orange)"></i> Pintura Marmorizada</h3>
+                <p>Referência em <strong>marmorização e cimento queimado</strong>, Walter traz a sofisticação da arquitetura moderna para o seu ambiente. Unimos <strong>estética de alto padrão</strong> com a economia e durabilidade das texturas decorativas.</p>
+                <p>Cada projeto recebe <strong>atendimento personalizado</strong>, criando ambientes exclusivos com requinte e o toque artístico de quem domina a técnica há décadas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Por que Contratar Nosso Serviços?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-hard-hat"></i>
+                    <h4>Pintor Profissional</h4>
+                    <p>Profissional altamente capacitado, com atendimento dentro da norma ABNT NBR 15927.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h4>Transparência</h4>
+                    <p>Orçamentos claros e explicação técnica de cada etapa do serviço.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-award"></i>
+                    <h4>30 Anos de Atuação</h4>
+                    <p>Conhecimento profundo das técnicas de pintura e paleta de cores do momento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Depoimentos dos Clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars" style="color: gold;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text"> "Super profissional, trabalho impecável, pontual, excelente! Recomendo muito!" </p>
+                    <div class="client-profile">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop" class="client-img" alt="Andreia">
+                        <div class="client-details">
+                            <strong>ANDREIA R.</strong>
+                            <span>SANTOS - GONZAGA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars" style="color: gold;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text"> "Walter é um profissional muito comprometido, pontual, tem serviço de muita qualidade. Recomendo."</p>
+                    <div class="client-profile">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" class="client-img" alt="Fernanda">
+                        <div class="client-details">
+                            <strong> FERNANDA S.</strong>
+                            <span>PONTA DA PRAIA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars" style="color: gold;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">" Trabalho excelente! Pintura impecável. Parceria de anos!" </p>
+                    <div class="client-profile">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop" class="client-img" alt="Geraldo">
+                        <div class="client-details">
+                            <strong>GERALDO C.</strong>
+                            <span>BOQUEIRÃO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="map-section">
+        <div class="container">
+            <h2 class="section-title">ONDE ESTAMOS</h2>
+             <p style="font-size: 1.2rem; font-weight: 600; color: var(--primary-blue);">📍 Estamos localizados em Santos - SP</p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3646.0601467729534!2d-46.31311062685085!3d-23.958313176291348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce030004b4918f%3A0x3c6341b78effcd48!2sWalter%20Pinturas!5e0!3m2!1spt-BR!2sbr!4v1767314172864!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Walter Pinturas - Pintor em Santos</h4>
+                    <p>Serviços de marmorização, cimento queimado e pintura de fachadas, com foco em qualidade, acabamento e satisfação do cliente.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Institucionais</h4>
+                    <ul class="footer-nav">
+                     <li><a href="https://www.walterpinturas.com/quem-somos">Quem Somos</a></li>                       
+                      <li><a href="https://www.walterpinturas.com/politica-de-privacidade">Política de Privacidade</a></li>
+                        <li><a href="https://www.walterpinturas.com/termos-de-uso">Termos de Uso</a></li>
+                        <li><a href="https://www.walterpinturas.com/transparencia">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (13) 99719-1208 </p>
+                    <p><i class="fas fa-envelope"></i> contato@walterpinturas.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Santos - SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> © 2025 Walter Pinturas - Pintor Residencial em Santos.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
