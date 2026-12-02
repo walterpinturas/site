@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Walter Pinturas - Transformamos seu espaço em uma obra de arte personalizada na Baixada Santista. Marmorização, Cimento Queimado, Nuage e Velvet.">
+  <title>Walter Pinturas | Pinturas Especiais e Efeitos em Parede</title>
+
+  <!-- Google Fonts: Playfair Display para elegância e Plus Jakarta Sans para leitura moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0f1012;
+      --bg-card: #18191d;
+      --bg-light: #f8f7f4;
+      --gold: #d4af37;
+      --gold-hover: #b89528;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --text-light: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dark: #1f2024;
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navegação */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 16, 18, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Botão WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(15, 16, 18, 0.72), rgba(15, 16, 18, 0.85)),
+                  url('https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--text-light);
+      padding: 120px 24px 80px;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #d4d4d8;
+      margin-bottom: 36px;
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      color: #52525b;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    /* Vitrine de Efeitos Especiais */
+    .bg-dark-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header h2 {
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header p {
+      color: var(--text-muted);
+    }
+
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .effect-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .effect-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .effect-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .effect-content {
+      padding: 24px;
+      flex: 1;
+    }
+
+    .effect-content h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .effect-content p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Faixa de CTA intermediária */
+    .mid-cta {
+      background: #fff;
+      padding: 40px 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .mid-cta-text strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .mid-cta-text span {
+      color: var(--gold-hover);
+      font-weight: 700;
+    }
+
+    /* Importância do Profissional */
+    .pro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pro-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .pro-text h2 {
+      font-size: 2.1rem;
+      margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+
+    .pro-text p {
+      margin-bottom: 16px;
+      color: #3f3f46;
+    }
+
+    .inline-link {
+      color: var(--text-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      transition: var(--transition);
+    }
+
+    .inline-link:hover {
+      color: var(--gold-hover);
+    }
+
+    /* Banner CTA Final */
+    .cta-banner {
+      background: linear-gradient(135deg, #18191d 0%, #0f1012 100%);
+      color: var(--text-light);
+      text-align: center;
+      padding: 72px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+
+    .phone-link {
+      display: block;
+      margin-top: 18px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #090a0b;
+      color: var(--text-muted);
+      padding: 56px 0 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .pro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Walter Pinturas</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#versatilidade">Versatilidade</a></li>
+          <li><a href="#tecnicas">Efeitos Especiais</a></li>
+          <li><a href="#profissional">Profissionalismo</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp" style="padding: 10px 20px; font-size: 0.9rem;">
+        Orçamento
+      </a>
+    </div>
+  </header>
+
+  <!-- Seção Principal (Hero) -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Baixada Santista • Obra de Arte Personalizada</span>
+      <h1>Transformamos Seu Espaço em Uma Obra de Arte Personalizada</h1>
+      <h2>Pinturas Especiais da Walter Pinturas!</h2>
+      <p>Técnicas exclusivas de pintura decorativa com efeitos especiais para transformar paredes com originalidade, personalidade e sofisticação em toda a Baixada Santista.</p>
+      <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Versatilidade e Beleza -->
+  <section id="versatilidade" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 0;">
+        <h2>Encante-se com a Versatilidade e Beleza</h2>
+        <p>A pintura com efeitos especiais é a escolha perfeita para aqueles que buscam ir além do comum e adicionar um toque único aos seus espaços.</p>
+        <p>Nossas técnicas exclusivas oferecem possibilidades inigualáveis de personalização, permitindo que você expresse sua individualidade e estilo através das paredes, com atendimento em toda a <strong>Baixada Santista</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Técnicas de Efeitos Especiais -->
+  <section id="tecnicas" class="bg-dark-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Técnicas de Efeitos Especiais</h2>
+        <p>Marmorização Realista, Cimento Queimado, Nuage e Velvet para diferentes estilos de ambientes.</p>
+      </div>
+
+      <div class="effects-grid">
+        <article class="effect-card">
+          <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80" alt="Sala com parede pintada com efeitos Mármore">
+          <div class="effect-content">
+            <h3>Pintura Marmorização Realista: A Nobreza em Cada Detalhe</h3>
+            <p>Com a técnica de <strong>pintura Marmorização Realista e Exótica</strong>, adicione a nobreza e a elegância da pedra natural com veios e padrões únicos para um toque clássico e luxuoso.</p>
+          </div>
+        </article>
+
+        <article class="effect-card">
+          <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80" alt="Pintura cimento queimado em consultório">
+          <div class="effect-content">
+            <h3>Cimento Queimado: Contemporaneidade Urbana</h3>
+            <p>Tendência moderna que confere um ar urbano e industrial aos ambientes, com aparência sóbria e elegante ideal para decorações minimalistas e sofisticadas.</p>
+          </div>
+        </article>
+
+        <article class="effect-card">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Sala com parede pintada com efeitos especiais">
+          <div class="effect-content">
+            <h3>Nuage: A Leveza das Nuvens em Suas Paredes</h3>
+            <p>Técnica que simula a leveza e a fluidez das nuvens, criando um visual suave e etéreo — ideal para quartos, salas de estar e espaços de meditação.</p>
+          </div>
+        </article>
+
+        <article class="effect-card">
+          <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=800&q=80" alt="Acabamento Velvet em parede decorativa">
+          <div class="effect-content">
+            <h3>Velvet: Aprecie a Maciez do Veludo</h3>
+            <p>Reproduz a maciez e a textura luxuosa do veludo, proporcionando sensação agradável ao toque e efeito visual suave e elegante para áreas de descanso e convívio.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mid-cta">
+        <div class="mid-cta-text">
+          <strong>PRECISA DE UM PINTOR PROFISSIONAL?</strong>
+          <span>Ou ligue: (13) 99719-1208</span>
+        </div>
+        <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Importância do Profissional -->
+  <section id="profissional">
+    <div class="container pro-grid">
+      <div class="pro-image">
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=80" alt="Pintor aplicando acabamento decorativo na parede">
+      </div>
+      <div class="pro-text">
+        <h2>A Importância de Contratar um Pintor Profissional para Pinturas Especiais</h2>
+        <p>Ao optar por pinturas com efeitos especiais, é essencial contar com a expertise de um pintor profissional, pois cada técnica requer habilidades específicas e conhecimentos precisos para garantir um acabamento perfeito.</p>
+        <p>Ao escolher a <strong>Walter Pinturas</strong>, você conta com profissionais qualificados e experientes, materiais de alta qualidade e técnicas avançadas para uma aplicação precisa e duradoura.</p>
+        <p>Nossa equipe combina habilidade artística e conhecimento técnico para criar ambientes únicos e personalizados. <a href="#tecnicas" class="inline-link">Veja detalhes de Pintura com Efeitos Especiais</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada para Ação Final -->
+  <section id="contato" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Entre em Contato Conosco</h2>
+        <p>Não espere mais para transformar seus espaços com pinturas especiais de tirar o fôlego. Agende uma visita e receba um orçamento personalizado com nossas técnicas de <strong>Velvet, Cimento Queimado, Nuage e Mármore</strong>. Sua casa nunca mais será a mesma!</p>
+        <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+          Chamar no WhatsApp
+        </a>
+        <a href="tel:+5513997191208" class="phone-link">Ou ligue: (13) 99719-1208</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Walter Pinturas</h3>
+          <p>Pinturas Especiais e Efeitos em Parede • Baixada Santista</p>
+          <p style="margin-top: 8px;">☎ (13) 99719-1208 | ✉ contato@walterpinturas.com</p>
+        </div>
+        <div class="footer-links">
+          <a href="#versatilidade">Versatilidade</a>
+          <a href="#tecnicas">Efeitos Especiais</a>
+          <a href="#profissional">Quem Somos</a>
+          <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener">Contatos</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Walter Pinturas. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Walter Pinturas - Especialista em Pintura Marmorizada em Santos com mais de 30 anos de experiência. Acabamento artesanal sofisticado para residências e comércios.">
+  <title>Walter Pinturas | Pintura Marmorizada em Santos</title>
+  
+  <!-- Google Fonts: Playfair Display para elegância e Plus Jakarta Sans para leitura moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0f1012;
+      --bg-card: #18191d;
+      --bg-light: #f8f7f4;
+      --gold: #d4af37;
+      --gold-hover: #b89528;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --text-light: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dark: #1f2024;
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navegação */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 16, 18, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Botão WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(15, 16, 18, 0.72), rgba(15, 16, 18, 0.85)),
+                  url('https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--text-light);
+      padding: 120px 24px 80px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #d4d4d8;
+      margin-bottom: 36px;
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      color: #52525b;
+      font-size: 1.05rem;
+    }
+
+    /* Sobre / Apresentação */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: #3f3f46;
+    }
+
+    /* Diferenciais */
+    .bg-dark-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header h2 {
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header p {
+      color: var(--text-muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Processo */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .step-card {
+      background: #fff;
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      position: relative;
+      border-top: 4px solid var(--gold);
+    }
+
+    .step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(212, 175, 55, 0.35);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    /* Ambientes */
+    .environments-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .env-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .env-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    details {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 1.05rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 14px;
+      color: #52525b;
+      border-top: 1px solid #f4f4f5;
+      padding-top: 14px;
+    }
+
+    /* Banner CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #18191d 0%, #0f1012 100%);
+      color: var(--text-light);
+      text-align: center;
+      padding: 72px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .phone-link {
+      display: block;
+      margin-top: 18px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #090a0b;
+      color: var(--text-muted);
+      padding: 56px 0 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .about-grid,
+      .environments-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Walter Pinturas</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#processo">Como Funciona</a></li>
+          <li><a href="#ambientes">Ambientes</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/5513997191208" target="_blank" rel="noopener" class="btn-whatsapp" style="padding: 10px 20px; font-size: 0.9rem;">
+        Orçamento
+      </a>
+    </div>
+  </header>
+
+  <!-- Seção Principal (Hero) -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">30 Anos de Experiência em Santos</span>
+      <h1>Pintura Marmorizada em Santos</h1>
+      <p>Sofisticação, brilho e exclusividade para o seu ambiente. A estética luxuosa do mármore natural com excelente custo-benefício e acabamento artesanal.</p>
+      <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Apresentação -->
+  <section id="sobre">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=900&q=80" alt="Parede com acabamento de pintura marmorizada realista">
+      </div>
+      <div class="about-text">
+        <h2>Seu Ambiente com Aparência de Mármore</h2>
+        <p>Cansado de paredes comuns e ambientes sem graça? A <strong>pintura marmorizada</strong> é a solução ideal para quem deseja transformar espaços com alto padrão estético sem investir o valor elevado das pedras naturais.</p>
+        <p>Com acabamento elegante e duradouro, essa técnica decorativa reproduz fielmente os veios e a profundidade do mármore natural.</p>
+        <p>A <strong>Walter Pinturas</strong> é referência em Santos, entregando um trabalho artesanal, exclusivo e executado com materiais nobres.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section id="diferenciais" class="bg-dark-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Diferenciais da Walter Pinturas</h2>
+        <p>Por que escolher nosso trabalho artesanal para valorizar o seu imóvel.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3>Acabamento Realista</h3>
+          <p>Técnica refinada que reproduz profundidade, brilho e veios idênticos ao mármore natural.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💰</span>
+          <h3>Excelente Custo-Benefício</h3>
+          <p>Visual de alto luxo com investimento muito mais acessível que chapas de pedras verdadeiras.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎨</span>
+          <h3>Cores Personalizadas</h3>
+          <p>Alta variedade de tonalidades e desenhos de veios criados sob medida para o seu projeto.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧽</span>
+          <h3>Fácil Manutenção</h3>
+          <p>Superfície selada e polida, muito prática para limpar e conservar no dia a dia.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧱</span>
+          <h3>Aplicação Versátil</h3>
+          <p>Pode ser executada em paredes, colunas, painéis, lavabos, móveis e superfícies diversas.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧑‍🎨</span>
+          <h3>30 Anos de Experiência</h3>
+          <p>Tradição e excelência comprovada em pintura decorativa e residencial na região de Santos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Processo -->
+  <section id="processo">
+    <div class="container">
+      <div class="section-header">
+        <h2>Como Funciona o Processo</h2>
+        <p>Cada etapa é executada com rigor técnico para garantir realismo e longa durabilidade.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Preparação da Superfície</h3>
+          <p>Limpeza profunda, correção de imperfeições, nivelamento e aplicação de base neutra preparatória.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Criação dos Veios</h3>
+          <p>Execução artística com pincéis especiais, espátulas e técnicas manuais que dão vida ao efeito marmorizado.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Selagem e Polimento</h3>
+          <p>Proteção com verniz e finalização com cera de abelha e carnaúba, polidas para um brilho espelhado único.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambientes -->
+  <section id="ambientes" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Onde Aplicar a Pintura Marmorizada</h2>
+        <p>Versatilidade para valorizar tanto projetos residenciais quanto espaços corporativos.</p>
+      </div>
+      <div class="environments-grid">
+        <div class="env-card">
+          <h3>Ambientes Residenciais</h3>
+          <p>Ideal para salas de estar, halls de entrada, painéis de TV, lavabos, banheiros e cozinhas. Adiciona requinte imediato e oferece resistência e facilidade de limpeza em áreas sociais e úmidas.</p>
+        </div>
+        <div class="env-card">
+          <h3>Ambientes Comerciais</h3>
+          <p>Muito utilizada em recepções de escritórios, hotéis, clínicas, restaurantes e lojas. Cria um impacto visual memorável e transmite sofisticação e credibilidade aos seus clientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>A pintura marmorizada pode ser feita em qualquer tipo de parede?</summary>
+          <p>Sim, desde que a superfície esteja firme, nivelada e devidamente preparada antes da aplicação.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo dura a pintura marmorizada?</summary>
+          <p>Com manutenção básica e limpeza adequada, o acabamento dura muitos anos mantendo o brilho e a aparência original.</p>
+        </details>
+        <details>
+          <summary>Qual o tempo médio de execução do serviço?</summary>
+          <p>O prazo varia conforme a metragem e a complexidade dos detalhes, mas em média leva de 2 a 5 dias.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada para Ação Final -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Solicite Seu Orçamento Gratuito</h2>
+        <p>Renove seu ambiente com a beleza do mármore — sem os altos custos da pedra natural. Fale diretamente com o especialista.</p>
+        <a href="https://wa.me/5513997191208" target="_blank" rel="noopener" class="btn-whatsapp">
+          Falar com Walter no WhatsApp
+        </a>
+        <a href="tel:+5513997191208" class="phone-link">Ou ligue: (13) 99719-1208</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Walter Pinturas</h3>
+          <p>Especialista em Pintura Marmorizada em Santos - SP</p>
+          <p style="margin-top: 8px;">☎ (13) 99719-1208 | ✉ contato@walterpinturas.com</p>
+        </div>
+        <div class="footer-links">
+          <a href="#sobre">Quem Somos</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#processo">Processo</a>
+          <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener">Contato</a>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Walter Pinturas. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

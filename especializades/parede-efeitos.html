@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Walter Pinturas - Pintura de Parede com Efeitos Especiais em Santos/SP. Textura, Trompe l'oeil, Pátina, Marmorização e Estêncil com 30 anos de experiência.">
+  <title>Walter Pinturas | Pintura de Parede com Efeitos Especiais em Santos</title>
+
+  <!-- Google Fonts: Playfair Display para elegância e Plus Jakarta Sans para leitura moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0f1012;
+      --bg-card: #18191d;
+      --bg-light: #f8f7f4;
+      --gold: #d4af37;
+      --gold-hover: #b89528;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --text-light: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dark: #1f2024;
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navegação */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 16, 18, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Botão WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(15, 16, 18, 0.72), rgba(15, 16, 18, 0.85)),
+                  url('https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--text-light);
+      padding: 120px 24px 80px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #d4d4d8;
+      margin-bottom: 36px;
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      color: #52525b;
+      font-size: 1.05rem;
+    }
+
+    /* Apresentação / Por Que Decorar */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: #3f3f46;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .benefits-list li {
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      color: #3f3f46;
+      font-size: 0.96rem;
+    }
+
+    /* Efeitos Decorativos (Seção Escura) */
+    .bg-dark-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header h2 {
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header p {
+      color: var(--text-muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Especialista em Santos */
+    .specialist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .specialist-card {
+      background: #fff;
+      padding: 36px 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--gold);
+    }
+
+    .specialist-card h2 {
+      font-size: 2.1rem;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .specialist-card p {
+      color: #3f3f46;
+      margin-bottom: 16px;
+    }
+
+    .inline-link {
+      color: var(--text-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      transition: var(--transition);
+    }
+
+    .inline-link:hover {
+      color: var(--gold-hover);
+    }
+
+    .showcase-box {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.07);
+    }
+
+    .showcase-box img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-caption {
+      padding: 20px 24px;
+    }
+
+    .showcase-caption h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .showcase-caption p {
+      font-size: 0.92rem;
+      color: #52525b;
+    }
+
+    /* Banner CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #18191d 0%, #0f1012 100%);
+      color: var(--text-light);
+      text-align: center;
+      padding: 72px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .cta-banner span.sub-label {
+      display: block;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .phone-link {
+      display: block;
+      margin-top: 18px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #090a0b;
+      color: var(--text-muted);
+      padding: 56px 0 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .about-grid,
+      .specialist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Walter Pinturas</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#efeitos">Efeitos Decorativos</a></li>
+          <li><a href="#santos">Santos / SP</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp" style="padding: 10px 20px; font-size: 0.9rem;">
+        Orçamento
+      </a>
+    </div>
+  </header>
+
+  <!-- Seção Principal (Hero) -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">30 Anos de Experiência em Santos</span>
+      <h1>Pintura de Parede com Efeitos Especiais</h1>
+      <p>Quer decorar sua casa com uma pintura especial? A pintura decorativa é uma forma de expressão artística que transforma ambientes com personalidade, estilo e acabamentos únicos.</p>
+      <a href="https://wa.me/5513997191208" target="_blank" rel="noopener" class="btn-whatsapp">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Por Que Decorar Pintando as Paredes -->
+  <section id="beneficios">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=900&q=80" alt="Sala com parede pintada com efeitos Mármore">
+      </div>
+      <div class="about-text">
+        <h2>Por Que Decorar Pintando as Paredes?</h2>
+        <p>A pintura de paredes vai muito além de simplesmente cobrir superfícies com tinta. Ela oferece benefícios estéticos e práticos para sua residência em Santos:</p>
+        <ul class="benefits-list">
+          <li><strong>1. Personalização:</strong> Adapta o ambiente ao seu gosto pessoal e estilo de decoração, tornando o espaço único e exclusivo.</li>
+          <li><strong>2. Renovação:</strong> Revitaliza e transforma completamente o visual sem a necessidade de reformas caras.</li>
+          <li><strong>3. Aumento do valor do imóvel:</strong> Eleva o valor percebido do imóvel e o torna mais atraente.</li>
+          <li><strong>4. Criação de ambientes temáticos:</strong> Ideal para quartos infantis, espaços de entretenimento ou áreas relaxantes.</li>
+          <li><strong>5. Fácil manutenção:</strong> Paredes bem pintadas são mais práticas de limpar e manter no dia a dia.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Efeitos Decorativos em Alta -->
+  <section id="efeitos" class="bg-dark-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Pintura de Parede com Efeitos Decorativos</h2>
+        <p>Variedade de acabamentos e texturas que transformam o visual do ambiente com profundidade e exclusividade.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🧱</span>
+          <h3>1. Textura</h3>
+          <p>Adiciona profundidade e interesse visual ao espaço, criando um ambiente acolhedor e atraente.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🖼️</span>
+          <h3>2. Trompe l'oeil</h3>
+          <p>Técnica que cria ilusões de ótica fazendo a parede parecer ter profundidade, janelas, portas ou obras em relevo.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🕰️</span>
+          <h3>3. Pátina</h3>
+          <p>Efeito decorativo que imita o desgaste natural do tempo, entregando uma aparência vintage e rústica.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">✨</span>
+          <h3>4. Marmorização</h3>
+          <p>Reproduz o efeito do mármore nas paredes, adicionando elegância e sofisticação ao ambiente.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎨</span>
+          <h3>5. Estêncil</h3>
+          <p>Permite criar padrões e desenhos detalhados com um toque criativo e cheio de estilo.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⭐</span>
+          <h3>Acabamento Sob Medida</h3>
+          <p>Técnicas avançadas e materiais de primeira linha para resultados exclusivos em cada projeto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialista em Santos + Exemplos de Técnicas -->
+  <section id="santos">
+    <div class="container specialist-grid">
+      <div class="specialist-card">
+        <h2>Onde Encontrar Pintor Especializado em Pintura Decorativa em Santos?</h2>
+        <p>Se você procura um <strong>pintor profissional especializado em pintura decorativa</strong> em Santos, pode contar com os serviços da <strong>Walter Pinturas</strong>.</p>
+        <p>Com <strong>30 anos de experiência</strong> e expertise no atendimento em <strong>Santos / SP</strong>, entregamos serviços de alta qualidade, utilizando técnicas avançadas e materiais de primeira linha para resultados excepcionais.</p>
+        <p>Precisa fazer uma pintura texturada? <a href="#efeitos" class="inline-link">Veja os detalhes em Pintura Texturizada</a>.</p>
+        <div style="margin-top: 24px;">
+          <a href="https://wa.me/5513997191208" target="_blank" rel="noopener" class="btn-whatsapp">
+            Solicitar Orçamento em Santos
+          </a>
+        </div>
+      </div>
+
+      <div class="showcase-box">
+        <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80" alt="Pintura Trompe l'oeil e efeitos decorativos em parede">
+        <div class="showcase-caption">
+          <h3>Efeitos Artísticos e Trompe l'oeil</h3>
+          <p>Solução criativa para adicionar estilo, profundidade e personalidade — ideal para quem está em Santos e deseja transformar seu espaço com pintura decorativa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada para Ação Final -->
+  <section id="contato" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-banner">
+        <span class="sub-label">Pintor em Santos?</span>
+        <h2>Entre em contato hoje mesmo e transforme seu espaço com pintura de parede com efeitos especiais.</h2>
+        <p>Crie um ambiente único e exclusivo que reflete seu gosto pessoal e estilo de vida com o atendimento especializado da Walter Pinturas.</p>
+        <a href="https://wa.me/5513997191208" target="_blank" rel="noopener" class="btn-whatsapp">
+          Chamar no WhatsApp
+        </a>
+        <a href="tel:+5513997191208" class="phone-link">Ou ligue: (13) 99719-1208</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Walter Pinturas</h3>
+          <p>Especialista em Pintura Decorativa e Efeitos Especiais em Santos - SP</p>
+          <p style="margin-top: 8px;">☎ (13) 99719-1208 | ✉ contato@walterpinturas.com</p>
+        </div>
+        <div class="footer-links">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#efeitos">Efeitos Decorativos</a>
+          <a href="#santos">Quem Somos</a>
+          <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener">Contatos</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Walter Pinturas. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

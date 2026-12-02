@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Walter Pinturas - Pintura de Pisos e Azulejos em Santos/SP. Especialista em pintura epóxi, autonivelante, piso industrial e alto trânsito com 30 anos de experiência.">
+  <title>Walter Pinturas | Pintura de Pisos e Azulejos em Santos</title>
+
+  <!-- Google Fonts: Playfair Display para elegância e Plus Jakarta Sans para leitura moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0f1012;
+      --bg-card: #18191d;
+      --bg-light: #f8f7f4;
+      --gold: #d4af37;
+      --gold-hover: #b89528;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --text-light: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dark: #1f2024;
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navegação */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 16, 18, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Botão WhatsApp */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(15, 16, 18, 0.72), rgba(15, 16, 18, 0.85)),
+                  url('https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--text-light);
+      padding: 120px 24px 80px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #d4d4d8;
+      margin-bottom: 36px;
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      color: #52525b;
+      font-size: 1.05rem;
+    }
+
+    /* Apresentação / Serviço Profissional */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: #3f3f46;
+    }
+
+    .highlight-box {
+      background: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      margin-top: 20px;
+    }
+
+    .highlight-box h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: #52525b;
+    }
+
+    /* Soluções Epóxi (Seção Escura) */
+    .bg-dark-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header h2 {
+      color: var(--text-light);
+    }
+
+    .bg-dark-section .section-header p {
+      color: var(--text-muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Detalhes Técnicos e Aplicações */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .details-card {
+      background: #fff;
+      padding: 36px 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--gold);
+    }
+
+    .details-card h2 {
+      font-size: 2.1rem;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .details-card p {
+      color: #3f3f46;
+      margin-bottom: 16px;
+    }
+
+    .inline-link {
+      color: var(--text-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      transition: var(--transition);
+    }
+
+    .inline-link:hover {
+      color: var(--gold-hover);
+    }
+
+    .showcase-box {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.07);
+    }
+
+    .showcase-box img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-caption {
+      padding: 20px 24px;
+    }
+
+    .showcase-caption h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .showcase-caption p {
+      font-size: 0.92rem;
+      color: #52525b;
+    }
+
+    /* Banner CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #18191d 0%, #0f1012 100%);
+      color: var(--text-light);
+      text-align: center;
+      padding: 72px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .cta-banner span.sub-label {
+      display: block;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .phone-link {
+      display: block;
+      margin-top: 18px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #090a0b;
+      color: var(--text-muted);
+      padding: 56px 0 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .about-grid,
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Walter Pinturas</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#servico">Serviço Profissional</a></li>
+          <li><a href="#epoxi">Pintura Epóxi</a></li>
+          <li><a href="#aplicacoes">Aplicações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp" style="padding: 10px 20px; font-size: 0.9rem;">
+        Orçamento
+      </a>
+    </div>
+  </header>
+
+  <!-- Seção Principal (Hero) -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">30 Anos de Experiência em Santos</span>
+      <h1>Pintura de Piso e Azulejos em Santos</h1>
+      <p>Procurando por serviços de pintura de piso e azulejos em Santos? Sua busca termina aqui! Especialista em pintura epóxi em piso e azulejos para renovar seus espaços com elegância e durabilidade.</p>
+      <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Serviço Profissional com Uso de Produtos Premium -->
+  <section id="servico">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=900&q=80" alt="Pintura de piso de estacionamento e áreas em Santos">
+      </div>
+      <div class="about-text">
+        <h2>Serviço Profissional com Uso de Produtos Premium</h2>
+        <p>Quando se trata de transformar seus pisos e azulejos, é crucial contar com um <strong>serviço profissional</strong> que utilize <strong>produtos de qualidade premium</strong>.</p>
+        <p>Aqui em Santos, com mais de 30 anos de experiência como pintor residencial e comercial, nos destacamos por oferecer serviços de primeira linha, garantindo acabamentos impecáveis e duradouros.</p>
+        <div class="highlight-box">
+          <h3>Resultados Que Superam Expectativas</h3>
+          <p>Utilizamos apenas os melhores produtos disponíveis no mercado para renovar pisos e azulejos com visual elegante e resistência superior.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialização em Pintura Epóxi (Seção Escura) -->
+  <section id="epoxi" class="bg-dark-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Especialização em Pintura Epóxi</h2>
+        <p>Soluções de alta resistência e acabamento uniforme para pisos, azulejos, áreas industriais e espaços de alto trânsito.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">✨</span>
+          <h3>Pintura Epóxi Autonivelante</h3>
+          <p>Garante uma superfície lisa e uniforme, unindo beleza estética e funcionalidade para ambientes residenciais e comerciais.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏭</span>
+          <h3>Pintura Epóxi Industrial</h3>
+          <p>Projetada para áreas de alto trânsito e ambientes industriais, com resistência extra contra desgaste, impacto e produtos químicos.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏢</span>
+          <h3>Pisos de Alto Trânsito</h3>
+          <p>Ideal para lojas, escritórios, estacionamentos e galpões que exigem durabilidade e aparência impecável no uso intensivo diário.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">tiles</span>
+          <h3>Renovação de Pisos e Azulejos</h3>
+          <p>Acabamento resistente e de fácil manutenção para revitalizar superfícies existentes com praticidade e sofisticação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Durabilidade Extra e Aplicações -->
+  <section id="aplicacoes">
+    <div class="container details-grid">
+      <div class="details-card">
+        <h2>Pintura Epóxi Industrial para Durabilidade Extra</h2>
+        <p>Para áreas de <strong>alto trânsito e ambientes industriais</strong>, a pintura epóxi industrial entrega resistência extra contra desgaste mecânico, impactos e agentes químicos.</p>
+        <p>Em espaços comerciais como <strong>lojas, escritórios, estacionamentos ou galpões</strong>, mantemos o piso com aparência impecável mesmo sob tráfego diário intenso.</p>
+        <p>Também avalia o estilo de <a href="#epoxi" class="inline-link">Pintura Cimento Queimado</a>? Fale conosco para comparar as melhores opções para o seu piso.</p>
+        <div style="margin-top: 24px;">
+          <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+            Solicitar Orçamento no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="showcase-box">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Acabamento de piso resistente em Santos">
+        <div class="showcase-caption">
+          <h3>Pintura de Piso em Santos</h3>
+          <p>Solução sob medida com produtos premium e aplicação técnica para residências, comércios, estacionamentos e áreas de alto fluxo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada para Ação Final -->
+  <section id="contato" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-banner">
+        <span class="sub-label">Procurando Pintor em Santos?</span>
+        <h2>Transforme Seus Ambientes com Nossa Pintura de Piso e Azulejos em Santos</h2>
+        <p>Conte com o profissionalismo e os 30 anos de experiência da Walter Pinturas para obter um orçamento personalizado para sua casa, comércio ou empresa.</p>
+        <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-whatsapp">
+          Chamar no WhatsApp
+        </a>
+        <a href="tel:+5513997191208" class="phone-link">Ou ligue: (13) 99719-1208</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Walter Pinturas</h3>
+          <p>Especialista em Pintura de Pisos, Azulejos e Epóxi em Santos - SP</p>
+          <p style="margin-top: 8px;">☎ (13) 99719-1208 | ✉ contato@walterpinturas.com</p>
+        </div>
+        <div class="footer-links">
+          <a href="#servico">Quem Somos</a>
+          <a href="#epoxi">Pintura Epóxi</a>
+          <a href="#aplicacoes">Aplicações</a>
+          <a href="https://wa.me/5513997191208?text=Ola%21%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20uma%20or%C3%A7amento." target="_blank" rel="noopener">Contatos</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Walter Pinturas. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
