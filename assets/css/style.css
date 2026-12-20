@@ -1472,3 +1472,10 @@ details.faq-item p { margin-top: 6px; }
 @media (max-width: 767px) {
   .hero-modelo .cta-whatsapp { width: 100%; max-width: 340px; min-height: 52px; }
 }
+
+/* Portfólio de trabalhos reais */
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.portfolio-item { margin: 0; }
+.portfolio-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.portfolio-item figcaption { margin-top: 6px; font-size: 0.9rem; font-weight: 600; text-align: center; }
+@media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } }
