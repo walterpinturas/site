@@ -1476,6 +1476,7 @@ details.faq-item p { margin-top: 6px; }
 /* Portfólio de trabalhos reais */
 .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .portfolio-item { margin: 0; }
-.portfolio-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.portfolio-item img { display: block; width: 100%; height: 140px; object-fit: cover; border-radius: 12px; }
 .portfolio-item figcaption { margin-top: 6px; font-size: 0.9rem; font-weight: 600; text-align: center; }
-@media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } .portfolio-item img { height: 200px; } }
+@media (min-width: 1100px) { .portfolio-item img { height: 240px; } }
