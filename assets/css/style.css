@@ -1455,7 +1455,7 @@ li {
 
 /* Página modelo etapa 4: foto acima do CTA e FAQ recolhível */
 .hero-modelo .hero-grid { align-items: center; }
-.hero-modelo .cta-whatsapp { align-self: center; }
+.hero-modelo .cta-whatsapp { align-self: center; text-align: center; margin: 0 auto; }
 details.faq-item summary { cursor: pointer; font-weight: 700; list-style: none; }
 details.faq-item summary::-webkit-details-marker { display: none; }
 details.faq-item summary::after { content: "+"; float: right; font-weight: 700; }
