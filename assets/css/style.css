@@ -1467,3 +1467,8 @@ details.faq-item p { margin-top: 6px; }
   .hero-modelo .hero-photo-wrap { grid-area: photo; }
   .hero-modelo .cta-whatsapp { grid-area: cta; justify-self: start; }
 }
+
+/* Etapa 5 modelo: CTA da dobra em largura total no celular */
+@media (max-width: 767px) {
+  .hero-modelo .cta-whatsapp { width: 100%; max-width: 340px; min-height: 52px; }
+}
